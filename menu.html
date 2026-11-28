@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classified Files</title>
+    <style>
+        body { background-color: #000000; color: #00ff00; font-family: 'Courier New', Courier, monospace; margin: 0; padding: 20px; }
+        .header { text-align: center; margin-bottom: 30px; border-bottom: 1px dashed #00ff00; padding-bottom: 10px; }
+        h1 { font-size: 24px; letter-spacing: 2px; }
+        .formula-card { border: 1px solid #333; background-color: #050505; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; transition: 0.3s; }
+        .formula-card:hover { border-color: #00ff00; box-shadow: 0 0 10px rgba(0, 255, 0, 0.2); }
+        .formula-card.locked { opacity: 0.5; }
+        .formula-card.locked:hover { border-color: #ff0000; box-shadow: 0 0 10px rgba(255, 0, 0, 0.2); }
+        .formula-info h3 { margin: 0 0 5px 0; font-size: 16px; color: #00ff00; }
+        .formula-card.locked .formula-info h3 { color: #888; }
+        .formula-info p { margin: 0; font-size: 12px; color: #888; }
+        .badge { display: inline-block; font-size: 10px; padding: 2px 6px; border: 1px solid #ff0000; color: #ff0000; margin-left: 8px; vertical-align: middle; }
+        .badge.open { border-color: #00ff00; color: #00ff00; }
+        .view-btn { background-color: transparent; color: #00ff00; border: 1px solid #00ff00; padding: 8px 15px; font-family: 'Courier New', Courier, monospace; cursor: pointer; text-transform: uppercase; font-size: 12px; transition: 0.3s; }
+        .view-btn:hover { background-color: #00ff00; color: #000000; }
+        .view-btn.locked-btn { border-color: #555; color: #555; cursor: not-allowed; }
+        .view-btn.locked-btn:hover { background-color: transparent; color: #555; }
+        .footer { text-align: center; margin-top: 40px; font-size: 12px; color: #555; }
+        .footer p { margin-top: 15px; }
+        .back-btn { display: inline-block; color: #00ff00; text-decoration: none; border: 1px solid #00ff00; padding: 10px 20px; margin-top: 20px; transition: 0.3s; }
+        .back-btn:hover { background-color: #00ff00; color: #000000; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>[ CLASSIFIED FILES ]</h1>
+        <p>Select a formula to decrypt.</p>
+    </div>
+
+    <!-- อันที่ 1: ปลดล็อกแล้ว -->
+    <div class="formula-card">
+        <div class="formula-info">
+            <h3>How to Make Bomb <span class="badge open">[UNLOCKED]</span></h3>
+            <p>for whatever you want to do</p>
+        </div>
+        <button class="view-btn" onclick="window.location.href='bomb.html'">DECRYPT</button>
+    </div>
+
+    <!-- อันที่ 2: ล็อก -->
+    <div class="formula-card locked">
+        <div class="formula-info">
+            <h3>Project Beta: God Mode <span class="badge">[LOCKED]</span></h3>
+            <p>สูตรสายป้องกันและซ่อนตัว</p>
+        </div>
+        <button class="view-btn locked-btn" disabled>DECRYPT</button>
+    </div>
+
+    <!-- อันที่ 3: ล็อก -->
+    <div class="formula-card locked">
+        <div class="formula-info">
+            <h3>Project Gamma: Infinite Money <span class="badge">[LOCKED]</span></h3>
+            <p>สูตรปั๊มเงินล้าน</p>
+        </div>
+        <button class="view-btn locked-btn" disabled>DECRYPT</button>
+    </div>
+
+    <div class="footer">
+        <a href="index.html" class="back-btn">[ RETURN TO LOGIN ]</a>
+        <p>© 2026 - Authorized Personnel Only</p>
+    </div>
+</body>
+</html>
