@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Restricted</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            border: 1px solid #333;
+            padding: 40px 20px;
+            background-color: #050505;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+            width: 80%;
+            max-width: 400px;
+        }
+        h1 { font-size: 18px; margin-bottom: 20px; }
+        .info-box {
+            border: 1px solid #333;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: #888;
+        }
+        /* ช่องกรอกรหัส */
+        .access-input {
+            background-color: transparent;
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            padding: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 16px;
+            text-align: center;
+            width: 80%;
+            margin-bottom: 20px;
+            outline: none;
+        }
+        .confirm-btn {
+            background-color: transparent;
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            padding: 10px 30px;
+            font-size: 14px;
+            font-family: 'Courier New', Courier, monospace;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .confirm-btn:hover {
+            background-color: #00ff00;
+            color: #000000;
+            box-shadow: 0 0 10px #00ff00;
+        }
+        /* ซ่อนข้อความโหลดไว้ก่อน */
+        #loadingText {
+            display: none;
+            margin-top: 20px;
+            color: #ffff00;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Please confirm that you are not a bot.</h1>
+        
+        <div class="info-box">
+            Enter access code to proceed.
+        </div>
+
+        <!-- ช่องใส่รหัส (สมมติว่ารหัสคือ 1234) -->
+        <input type="password" id="accessCode" class="access-input" placeholder="ENTER CODE...">
+        <br>
+        <button class="confirm-btn" onclick="verifyCode()">VERIFY IDENTITY</button>
+        
+        <!-- ข้อความตอนโหลด -->
+        <div id="loadingText">> DECRYPTING DATA...</div>
+    </div>
+
+    <script>
+        function verifyCode() {
+            var code = document.getElementById("accessCode").value;
+            var loading = document.getElementById("loadingText");
+
+            // เช็กว่ารหัสถูกไหม (มึงสามารถเปลี่ยน 1234 เป็นรหัสที่มึงต้องการได้)
+            if (code === "world doom") {
+                loading.style.display = "block"; // โชว์ข้อความโหลด
+                setTimeout(function() {
+                    window.location.href = "menu.html"; // หน่วงเวลา 2 วิ แล้วไปหน้าถัดไป
+                }, 2000); 
+            } else {
+                alert("ACCESS DENIED. INVALID CODE."); // ถ้ารหัสผิด
+            }
+        }
+    </script>
+
+</body>
+</html>
