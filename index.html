@@ -32,7 +32,6 @@
             font-size: 12px;
             color: #888;
         }
-        /* ช่องกรอกรหัส */
         .access-input {
             background-color: transparent;
             border: 1px solid #00ff00;
@@ -45,6 +44,8 @@
             margin-bottom: 20px;
             outline: none;
         }
+        .access-input.error { border-color: #ff3333; color: #ff3333; }
+        .access-input:disabled { opacity: 0.4; }
         .confirm-btn {
             background-color: transparent;
             color: #00ff00;
@@ -56,53 +57,92 @@
             transition: 0.3s;
             text-transform: uppercase;
         }
-        .confirm-btn:hover {
+        .confirm-btn:hover:not(:disabled) {
             background-color: #00ff00;
             color: #000000;
             box-shadow: 0 0 10px #00ff00;
         }
-        /* ซ่อนข้อความโหลดไว้ก่อน */
-        #loadingText {
-            display: none;
-            margin-top: 20px;
-            color: #ffff00;
-            font-size: 14px;
-        }
+        .confirm-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        #loadingText { display: none; margin-top: 20px; color: #ffff00; font-size: 14px; }
+        #errorText { display: none; margin-top: 14px; color: #ff3333; font-size: 12px; }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h1>Please confirm that you are not a bot.</h1>
-        
-        <div class="info-box">
-            Enter access code to proceed.
-        </div>
+        <h1>Please confirm that you are one of us please confirm</h1>
+        <div class="info-box">Enter access code to proceed.</div>
 
-        <!-- ช่องใส่รหัส (สมมติว่ารหัสคือ 1234) -->
-        <input type="password" id="accessCode" class="access-input" placeholder="ENTER CODE...">
+        <input type="password" id="accessCode" class="access-input" placeholder="ENTER CODE..." autofocus>
         <br>
-        <button class="confirm-btn" onclick="verifyCode()">VERIFY IDENTITY</button>
-        
-        <!-- ข้อความตอนโหลด -->
+        <button id="verifyBtn" class="confirm-btn" onclick="verifyCode()">VERIFY IDENTITY</button>
+
         <div id="loadingText">> DECRYPTING DATA...</div>
+        <div id="errorText">> ACCESS DENIED. please RETRY AGAIN.</div>
     </div>
 
     <script>
-        function verifyCode() {
-            var code = document.getElementById("accessCode").value;
-            var loading = document.getElementById("loadingText");
+        // @ts-nocheck
+        function normalize(s) {
+            return s.trim().toLowerCase().replace(/\s+/g, " ");
+        }
 
-            // เช็กว่ารหัสถูกไหม (มึงสามารถเปลี่ยน 1234 เป็นรหัสที่มึงต้องการได้)
-            if (code === "world doom") {
-                loading.style.display = "block"; // โชว์ข้อความโหลด
-                setTimeout(function() {
-                    window.location.href = "menu.html"; // หน่วงเวลา 2 วิ แล้วไปหน้าถัดไป
-                }, 2000); 
-            } else {
-                alert("ACCESS DENIED. INVALID CODE."); // ถ้ารหัสผิด
+        async function verifyCode() {
+            var input = document.getElementById("accessCode");
+            var loading = document.getElementById("loadingText");
+            var error = document.getElementById("errorText");
+            var btn = document.getElementById("verifyBtn");
+
+            var code = normalize(input.value);
+            if (!code) {
+                error.textContent = "> ENTER A CODE.";
+                error.style.display = "block";
+                input.focus();
+                return;
+            }
+
+            input.disabled = true;
+            btn.disabled = true;
+            error.style.display = "none";
+            loading.style.display = "block";
+
+            try {
+                const res = await fetch("/api/verify", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ code })
+                });
+
+                if (res.ok) {
+                    loading.textContent = "> ACCESS GRANTED. LOADING...";
+                    setTimeout(() => { window.location.href = "menu.html"; }, 800);
+                    return;
+                }
+
+                loading.style.display = "none";
+                error.textContent = "> ACCESS DENIED. please RETRY AGAIN.";
+                error.style.display = "block";
+                input.classList.add("error");
+                input.value = "";
+                input.disabled = false;
+                btn.disabled = false;
+                input.focus();
+                input.style.transform = "translateX(4px)";
+                setTimeout(() => { input.style.transform = ""; }, 80);
+
+            } catch (err) {
+                loading.style.display = "none";
+                error.textContent = "> CONNECTION ERROR. TRY AGAIN.";
+                error.style.display = "block";
+                input.disabled = false;
+                btn.disabled = false;
+                input.focus();
             }
         }
+
+        document.getElementById("accessCode").addEventListener("keydown", function(e) {
+            if (e.key === "Enter") verifyCode();
+        });
     </script>
 
 </body>
